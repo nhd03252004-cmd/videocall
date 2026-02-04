@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Daily Video Call Demo</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+    }
+
+    #call {
+      width: 100%;
+      height: 100%;
+    }
+
+    button {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+      padding: 8px 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="joinBtn">Join Call</button>
+  <div id="call"></div>
+
+  <script src="https://unpkg.com/@daily-co/daily-js"></script>
+  <script>
+    let callFrame = null;
+
+    document.getElementById("joinBtn").onclick = () => {
+      if (callFrame) return;
+
+      callFrame = DailyIframe.createFrame(
+        document.getElementById("call"),
+        {
+          showLeaveButton: true,
+          iframeStyle: {
+            width: "100%",
+            height: "100%"
+          }
+        }
+      );
+
+      callFrame.on("joined-meeting", () => {
+        console.log("JOINED OK");
+      });
+
+      callFrame.on("error", (e) => {
+        console.error("DAILY ERROR:", e);
+      });
+
+      callFrame.on("left-meeting", () => {
+        console.log("LEFT MEETING");
+        // TẠM THỜI KHÔNG destroy
+      });
+
+      callFrame.join({
+        url: "https://duozz.daily.co/0wahKhCh9FtwAdH7pQlU"
+      });
+    };
+
+  </script>
+
+</body>
+
+</html>
